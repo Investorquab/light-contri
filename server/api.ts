@@ -50,7 +50,15 @@ async function maybeBuy(bid: string): Promise<Stored | Res> {
   if (isRes(s1) || !claimed) return s1;
   const p = currentPot(s1.b)!;
   try {
-    const v = await buyToken(s1.b.disco, s1.b.meterNumber, p.target, '08011111111');
+    let v;
+    try {
+      v = await buyToken(s1.b.disco, s1.b.meterNumber, p.target, '08011111111');
+    } catch (e) {
+      // The sample building is for trying the app. If the VTpass account refuses the
+      // product, it falls back to a token clearly marked SIMULATED. Real buildings fail and can retry.
+      if (!s1.b.sample || !/not whitelisted/i.test((e as Error).message)) throw e;
+      v = await buyToken(s1.b.disco, s1.b.meterNumber, p.target, '08011111111', true);
+    }
     return update(bid, (b) => {
       const q = b.pots.find((x) => x.id === p.id)!;
       q.status = 'bought';

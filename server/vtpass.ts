@@ -60,9 +60,9 @@ export function parseVend(j: Record<string, unknown>): { token: string | null; u
   return { token: digits, units: u ?? null };
 }
 
-export async function buyToken(serviceID: string, meter: string, amount: number, phone: string): Promise<Vend> {
+export async function buyToken(serviceID: string, meter: string, amount: number, phone: string, simulate = false): Promise<Vend> {
   const ref = requestId();
-  if (!vtpassLive()) {
+  if (simulate || !vtpassLive()) {
     const token = Array.from({ length: 20 }, () => randomInt(10)).join('');
     return { token, units: Math.round((amount / simRate()) * 10) / 10, ref, simulated: true };
   }
