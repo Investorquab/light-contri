@@ -27,7 +27,7 @@ Open the app and tap **Open a sample building**. You get your own copy of a made
 - `server/vtpass.ts`: VTpass `merchant-verify` and `pay` for prepaid electricity ([docs](https://www.vtpass.com/documentation/?p=536)). Sandbox by default.
 - `server/paystack.ts`: Paystack `transaction/initialize` and `verify` in test mode; the callback checks the amount against the share before marking it paid.
 - Storage: Upstash Redis on Vercel, a JSON folder on a VPS (`DATA_DIR`), or memory.
-- `api/[...path].ts`: Vercel function. `server/node.ts`: the same API plus the app as a plain Node server.
+- `api/handler.ts`: Vercel function. `server/node.ts`: the same API plus the app as a plain Node server.
 - React + Vite front end. No sign-in: members pick their flat from the building's link.
 
 ## Run it

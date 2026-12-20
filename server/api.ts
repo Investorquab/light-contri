@@ -1,4 +1,4 @@
-// All API routes. Used by the Vercel function (api/[...path].ts) and the Node server (server/node.ts).
+// All API routes. Used by the Vercel function (api/handler.ts) and the Node server (server/node.ts).
 import { randomBytes, timingSafeEqual } from 'node:crypto';
 import { getStore, type Stored } from './store.js';
 import { verifyMeter, buyToken, vtpassLive, DISCOS } from './vtpass.js';
