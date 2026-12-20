@@ -4,6 +4,8 @@
 
 Built for **Zura Hack: Beta Edition**, Fintech and payments track. #zurahack
 
+**Live:** https://light-contri.vercel.app — tap "Try the sample building".
+
 ## The problem
 In "face me, I face you" buildings, several flats share one prepaid meter. Someone has to collect cash, chase the flats that haven't paid, buy the token and pass it round. Since the Band A tariff rise, that has become a nightly fight:
 - A 20-unit building pools about ₦2,000 a night; *"If the building wants to buy light, I have to pay my share, even if I didn't use electricity."* One building went months without light after a quarrel when units ran out. ([TechCabal](https://techcabal.com/2025/01/03/band-a-tarriffs/))
@@ -47,11 +49,13 @@ Copy `.env.example` to `.env` (VPS) or add the same names in Vercel. Without key
 
 ## Tested
 - 15 unit and API tests: splits always add up; IOUs settle and carry over; two last payments at once buy one token; admin key never leaves the server; input validation; VTpass request IDs in Lagos time; token parsing for different reply shapes.
+- On the live Vercel deploy (Upstash Redis storage, VTpass sandbox keys set): the real VTpass `merchant-verify` call returns the test meter's owner ("TESTMETER1, ABULE EGBA BU ABULE"); a full pot on the sample building ends with a token on every phone.
 - End to end in headless Chromium on a phone viewport against the Node server: sample building → pay → cover a neighbour → token shown in under 0.1 s (simulated vend) → a second phone shows the same token → "Light don finish" → the next pot charges the IOU (Bayo ₦727 extra, Aisha ₦0).
 
 ## Honest limits
 - **Test mode only.** No real money moves. Running this for real needs a Paystack business account, a VTpass live account and a licensed way to hold pooled funds.
-- **VTpass sandbox not yet exercised from this build:** until keys are set the token is simulated (units at ₦209.5/kWh, NERC's Band A rate, set with `SIM_NAIRA_PER_KWH`).
+- **Token purchase is simulated for now.** Meter verification is real (VTpass sandbox), but our sandbox account answers `PRODUCT IS NOT WHITELISTED ON YOUR ACCOUNT` for every DisCo's `pay` call. The sample building then falls back to a token marked **SIMULATED** (units at ₦209.5/kWh, NERC's Band A rate, set with `SIM_NAIRA_PER_KWH`); a real building shows the error and a Retry button. The `pay` code path is written to the VTpass docs and unit-tested against their reply shapes.
+- **Payments are simulated** (no Paystack key set). With `PAYSTACK_SECRET_KEY` the app sends each share through Paystack test checkout.
 - **No sign-in.** Anyone with a building's link can pick any flat. Payments record who paid, so misuse is visible; phone-number sign-in is the next step.
 - The split rule is a people decision. The app records what the building agreed; it can't make neighbours agree.
 
