@@ -1,8 +1,8 @@
 import { describe, it, expect, beforeEach } from 'vitest';
-import { handle } from './api';
-import { setStore, MemoryStore } from './store';
-import { requestId, parseVend } from './vtpass';
-import type { Building } from '../shared/model';
+import { handle } from './api.js';
+import { setStore, MemoryStore } from './store.js';
+import { requestId, parseVend } from './vtpass.js';
+import type { Building } from '../shared/model.js';
 
 const call = (method: string, path: string, body?: unknown) => handle({ method, path, query: {}, body, origin: 'http://x' });
 

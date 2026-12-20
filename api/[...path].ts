@@ -1,6 +1,6 @@
 // Vercel serverless entry: every /api/* request goes to the shared handler.
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { handle } from '../server/api';
+import { handle } from '../server/api.js';
 
 export default async function (req: VercelRequest, res: VercelResponse) {
   const url = new URL(req.url || '/', 'http://x');

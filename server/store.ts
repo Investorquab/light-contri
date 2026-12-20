@@ -1,7 +1,7 @@
 // Storage: Upstash Redis over REST on Vercel, a JSON folder on a VPS, or memory for tests.
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
-import type { Building } from '../shared/model';
+import type { Building } from '../shared/model.js';
 
 export interface Stored { b: Building; adminKey: string; v: number }
 export interface Store {

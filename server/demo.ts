@@ -1,5 +1,5 @@
 import { randomBytes } from 'node:crypto';
-import { openPot, payShare, type Building, type Member } from '../shared/model';
+import { openPot, payShare, type Building, type Member } from '../shared/model.js';
 
 // A made-up building, clearly labelled as a sample. Each visitor gets their own copy.
 const MEMBERS: Member[] = [

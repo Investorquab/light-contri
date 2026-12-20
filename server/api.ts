@@ -1,10 +1,10 @@
 // All API routes. Used by the Vercel function (api/[...path].ts) and the Node server (server/node.ts).
 import { randomBytes, timingSafeEqual } from 'node:crypto';
-import { getStore, type Stored } from './store';
-import { verifyMeter, buyToken, vtpassLive, DISCOS } from './vtpass';
-import { paystackLive, startCheckout, verifyPayment } from './paystack';
-import { demoBuilding } from './demo';
-import { openPot, payShare, isFull, currentPot, cleanText, APPLIANCES, type Building, type Member, type SplitRule } from '../shared/model';
+import { getStore, type Stored } from './store.js';
+import { verifyMeter, buyToken, vtpassLive, DISCOS } from './vtpass.js';
+import { paystackLive, startCheckout, verifyPayment } from './paystack.js';
+import { demoBuilding } from './demo.js';
+import { openPot, payShare, isFull, currentPot, cleanText, APPLIANCES, type Building, type Member, type SplitRule } from '../shared/model.js';
 
 export interface Req { method: string; path: string; query: Record<string, string>; body: unknown; origin: string }
 export interface Res { status: number; json?: unknown; redirect?: string }

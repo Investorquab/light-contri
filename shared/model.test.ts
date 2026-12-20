@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { split, openPot, payShare, isFull, collected, burnRate, weightOf, type Building, type Member } from './model';
+import { split, openPot, payShare, isFull, collected, burnRate, weightOf, type Building, type Member } from './model.js';
 
 const M = (id: string, rooms = 1, appliances: string[] = []): Member => ({ id, name: id, flat: id, rooms, appliances });
 const bld = (members: Member[], rule: Building['rule'] = 'equal'): Building => ({ id: 'b', name: 'B', disco: 'ikeja-electric', meterNumber: '1111111111111', meterType: 'prepaid', rule, members, pots: [], ious: [], outages: [], ruleLog: [], createdAt: 0 });

@@ -2,7 +2,7 @@
 import http from 'node:http';
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
-import { handle } from './api';
+import { handle } from './api.js';
 
 const PORT = Number(process.env.PORT || 8787);
 const DIST = path.resolve(process.env.DIST_DIR || 'dist');
