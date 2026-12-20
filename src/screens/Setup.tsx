@@ -42,8 +42,9 @@ export function Setup() {
   return (
     <div className="setup">
       <h1 className="h-page">Set up your building</h1>
+      <p className="muted">Three steps, about two minutes. You'll get one link to send to the building's WhatsApp group.</p>
       <section className="card">
-        <h2 className="h-small">The building</h2>
+        <h2 className="h-small"><span className="step">1</span> The building and its meter</h2>
         <label className="field"><span>Name people know it by</span><input value={name} maxLength={40} placeholder="e.g. No. 7 Bode Thomas" onChange={(e) => setName(e.target.value)} /></label>
         <label className="field"><span>DisCo</span>
           <select value={disco} onChange={(e) => { setDisco(e.target.value); setMeterInfo(null); }}>
@@ -62,7 +63,7 @@ export function Setup() {
       </section>
 
       <section className="card">
-        <h2 className="h-small">Who shares the meter</h2>
+        <h2 className="h-small"><span className="step">2</span> Who shares the meter</h2>
         {rows.map((r, i) => (
           <div className="member-row" key={i}>
             <input aria-label={`Flat ${i + 1} label`} className="flat-in" value={r.flat} maxLength={20} onChange={(e) => setRow(i, { flat: e.target.value })} />
@@ -80,7 +81,7 @@ export function Setup() {
       </section>
 
       <section className="card">
-        <h2 className="h-small">How you split it</h2>
+        <h2 className="h-small"><span className="step">3</span> How you split it</h2>
         <div className="rule-pick">
           {(Object.keys(RULE_TEXT) as SplitRule[]).map((k) => (
             <label key={k} className={'rule-opt' + (rule === k ? ' on' : '')}>

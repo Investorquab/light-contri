@@ -8,6 +8,7 @@ export function TokenCard({ p, building }: { p: Purchase; building: Building }) 
   return (
     <section className="token" aria-label="Token">
       <div className="token-top"><span>TOKEN</span><span>{p.simulated ? 'SIMULATED' : 'VTPASS SANDBOX'}</span></div>
+      <p className="token-head">Light don come. Token for meter {building.meterNumber.replace(/(\d{4})(?=\d)/g, '$1 ')}</p>
       <div className="lcd" aria-label={'Token ' + groups.join(' ')}>{groups.map((g, i) => <span key={i}>{g}</span>)}</div>
       <div className="token-meta">
         <span>{naira(p.amount)}</span>

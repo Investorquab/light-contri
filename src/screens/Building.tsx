@@ -57,7 +57,7 @@ export function BuildingScreen({ id }: { id: string }) {
   if (!b) return <div className="card center" aria-busy="true"><p className="muted">{err || 'Loading the building…'}</p></div>;
 
   const meMember = b.members.find((m) => m.id === me);
-  if (!meMember) return <WhoAreYou b={b} onPick={setMe} />;
+  if (!meMember) return <WhoAreYou b={b} onPick={(m) => { setMe(m); scrollTo(0, 0); }} />;
 
   return (
     <div className="building">
@@ -72,6 +72,13 @@ export function BuildingScreen({ id }: { id: string }) {
       <ModeLine cfg={cfg} sample={!!b.sample} />
       {new URLSearchParams(location.search).get('new') === '1' && <ShareLink id={b.id} />}
 
+      <nav className="jump" aria-label="Sections">
+        {[['tonight', 'Tonight'], ['record', 'Record'], ['split', 'Split'], ['history', 'History']].map(([k, t]) => (
+          <button key={k} onClick={() => document.getElementById(k)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>{t}</button>
+        ))}
+      </nav>
+
+      <div id="tonight" className="anchor" />
       {pot?.purchase && pot.status === 'bought' && <TokenCard p={pot.purchase} building={b} />}
 
       {pot && pot.status !== 'bought'
@@ -84,18 +91,28 @@ export function BuildingScreen({ id }: { id: string }) {
       {err && <p className="err" role="alert">{err}</p>}
 
       <LightNow b={b} busy={busy} onOut={() => act(() => api.outage(b.id))} />
+      <div id="record" className="anchor" />
       <Record b={b} />
+      <div id="split" className="anchor" />
       <Rules b={b} me={meMember} onChange={(rule, note) => act(() => api.rule(b.id, rule, local.admin(b.id), meMember.name, note))} />
+      <div id="history" className="anchor" />
       <History b={b} />
+      <div className="actions left"><button className="btn" onClick={() => scrollTo({ top: 0, behavior: 'smooth' })}>Back to top ↑</button></div>
     </div>
   );
 }
 
 function ModeLine({ cfg, sample }: { cfg: Config | null; sample: boolean }) {
   if (!cfg) return null;
-  const pay = sample || cfg.paystack === 'simulated' ? 'simulated (no money moves)' : 'Paystack test mode';
-  const tok = cfg.vtpass === 'sandbox' ? 'VTpass sandbox' : 'simulated';
-  return <p className="mode">Payments: {pay} · Tokens: {tok}</p>;
+  const pay = sample || cfg.paystack === 'simulated' ? 'simulated' : 'Paystack test';
+  const meter = cfg.vtpass === 'sandbox' ? 'VTpass sandbox' : 'simulated';
+  return (
+    <p className="mode">
+      <span className="tag">Payments: {pay}</span>
+      <span className="tag">Meter check: {meter}</span>
+      <span className="tag">Store: {cfg.store}</span>
+    </p>
+  );
 }
 
 function ShareLink({ id }: { id: string }) {
@@ -114,11 +131,12 @@ function WhoAreYou({ b, onPick }: { b: Building; onPick: (id: string) => void })
   return (
     <div className="card">
       <h1 className="h-page">{b.name}</h1>
-      <p>Which flat are you?</p>
+      <p className="muted">Which flat are you? Tap yours. You can switch later from the button at the top.</p>
       <div className="flat-grid">
         {b.members.map((m) => <button key={m.id} className="flat-btn" onClick={() => onPick(m.id)}><b>{m.flat}</b><span>{m.name}</span></button>)}
       </div>
       <p className="fine">Anyone with this link can pick any flat. Payments show who paid them, so mistakes are visible to everyone.</p>
+      <button className="link" onClick={() => go('/')}>← Not your building? Go home</button>
     </div>
   );
 }
@@ -291,14 +309,18 @@ function History({ b }: { b: Building }) {
   if (!bought.length) return null;
   return (
     <section className="card">
-      <h2 className="h-small">Every token bought</h2>
+      <h2 className="h-small">Every token bought <span className="count">{bought.length}</span></h2>
       <ul className="history">
         {bought.slice(0, 20).map((p) => (
           <li key={p.id}>
-            <span>{when(p.purchase!.at)}</span>
-            <span>{naira(p.purchase!.amount)}{p.purchase!.units != null ? ` · ${p.purchase!.units} kWh` : ''}</span>
-            <span className="mono">…{p.purchase!.token.slice(-4)}</span>
-            <span className="muted small">{p.shares.filter((s) => s.excused).length ? `${p.shares.filter((s) => s.excused).length} away` : ''}{p.purchase!.simulated ? ' sim' : ''}</span>
+            <div>
+              <b>{naira(p.purchase!.amount)}</b>{p.purchase!.units != null && <span className="muted"> · {p.purchase!.units} kWh</span>}
+              <div className="muted small">{when(p.purchase!.at)}{p.shares.filter((s) => s.excused).length ? ` · ${p.shares.filter((s) => s.excused).length} away` : ''}</div>
+            </div>
+            <div className="h-right">
+              <span className="mono">…{p.purchase!.token.slice(-4)}</span>
+              {p.purchase!.simulated && <span className="pill">simulated</span>}
+            </div>
           </li>
         ))}
       </ul>
